@@ -10,6 +10,7 @@
   <p>{{ event.description or 'No description provided.' }}</p>
   <p><strong>Seats:</strong> <span id="seat-count">{{ confirmed }} / {{ event.capacity }}</span> confirmed
      <span class="text-muted">({{ 'waiting list when full' if event.policy == 'waitlist' else 'closes when full' }})</span></p>
+  <p class="text-muted" id="seats-left">{{ seats_left }} seats left</p>
 
   {% if event.status == 'approved' %}
     {% if my_reg %}

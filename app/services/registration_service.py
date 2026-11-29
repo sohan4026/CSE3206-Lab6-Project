@@ -48,5 +48,9 @@ class RegistrationService:
                 self.registrations.set_status(nxt["id"], "confirmed")
                 self.subject.notify("waitlist_promoted", {"event": event, "user_ids": [nxt["user_id"]]})
 
+    def seats_left(self, event):
+        """Number of free seats (never below zero)."""
+        return max(event["capacity"] - self.registrations.count_confirmed(event["id"]), 0)
+
     def list_for_user(self, user):
         return self.registrations.list_for_user(user["id"])
