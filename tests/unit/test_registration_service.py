@@ -73,6 +73,14 @@ class RegistrationServiceTests(unittest.TestCase):
         with self.assertRaises(ValidationError):
             self.service.cancel(self.user, 1)
 
+    def test_seats_left(self):
+        self.regs.count_confirmed.return_value = 1
+        self.assertEqual(self.service.seats_left(self.event), 1)
+
+    def test_seats_left_never_negative(self):
+        self.regs.count_confirmed.return_value = 5
+        self.assertEqual(self.service.seats_left(self.event), 0)
+
 
 if __name__ == "__main__":
     unittest.main()

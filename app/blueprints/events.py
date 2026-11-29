@@ -23,7 +23,8 @@ def detail(event_id):
     if my_reg and my_reg["status"] == "cancelled":
         my_reg = None
     return render_template("event_detail.html", event=event, my_reg=my_reg, can_manage=can_manage,
-                           confirmed=c().registrations.count_confirmed(event_id))
+                           confirmed=c().registrations.count_confirmed(event_id),
+                           seats_left=c().registration_service.seats_left(event))
 
 
 @bp.route("/events/new", methods=["GET", "POST"])
