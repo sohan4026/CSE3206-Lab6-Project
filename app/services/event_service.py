@@ -18,6 +18,8 @@ class EventService:
         policy = data.get("policy") or "waitlist"
         if not title:
             raise ValidationError("Title is required.")
+        if len(title) > 100:
+            raise ValidationError("Title must be 100 characters or fewer.")
         if not location:
             raise ValidationError("Location is required.")
         try:
