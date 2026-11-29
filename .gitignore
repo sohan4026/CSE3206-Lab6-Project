@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+instance/
+.venv/
+venv/
+.coverage
+coverage.xml
+htmlcov/
+.pytest_cache/
+.idea/
+.vscode/
