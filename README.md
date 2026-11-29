@@ -1,4 +1,4 @@
-# CEMS: Campus Event Management System
+# CEMS: Campus Event Management System - RUET CSE 3206
 
 CSE 3206 Software Engineering Sessional, Lab 6, RUET.
 A Flask + SQLite web app where students discover and register for campus events,
