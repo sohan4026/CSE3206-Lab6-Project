@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit event' if event else 'New event' }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-7">
+<h1 class="h3 mb-3">{{ 'Edit event' if event else 'Create event' }}</h1>
+<form method="post" class="card card-body">
+  <label class="form-label" for="title">Title</label>
+  <input class="form-control mb-3" type="text" id="title" name="title" value="{{ form.get('title', '') }}" required>
+  <label class="form-label" for="description">Description</label>
+  <textarea class="form-control mb-3" id="description" name="description" rows="3">{{ form.get('description', '') }}</textarea>
+  <label class="form-label" for="location">Location</label>
+  <input class="form-control mb-3" type="text" id="location" name="location" value="{{ form.get('location', '') }}" required>
+  <label class="form-label" for="event_date">Date and time</label>
+  <input class="form-control mb-3" type="datetime-local" id="event_date" name="event_date" value="{{ form.get('event_date', '') }}" required>
+  <label class="form-label" for="capacity">Capacity</label>
+  <input class="form-control mb-3" type="number" id="capacity" name="capacity" min="1" value="{{ form.get('capacity', 50) }}" required>
+  <label class="form-label" for="policy">When the event is full</label>
+  <select class="form-select mb-3" id="policy" name="policy">
+    <option value="waitlist" {% if form.get('policy', 'waitlist') == 'waitlist' %}selected{% endif %}>Use a waiting list</option>
+    <option value="strict" {% if form.get('policy') == 'strict' %}selected{% endif %}>Close registration</option>
+  </select>
+  <button class="btn btn-primary" type="submit" id="event-submit">{{ 'Save changes' if event else 'Create event' }}</button>
+</form>
+</div></div>
+{% endblock %}

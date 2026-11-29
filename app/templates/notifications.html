@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Notifications</h1>
+{% set in_app = notifications | selectattr('channel', 'equalto', 'in_app') | list %}
+{% if in_app %}
+<ul class="list-group">
+  {% for n in in_app %}
+  <li class="list-group-item {{ 'fw-bold' if not n.is_read }}">{{ n.message }}
+    <small class="text-muted d-block">{{ n.created_at }}</small></li>
+  {% endfor %}
+</ul>
+{% else %}<p class="text-muted">No notifications yet.</p>{% endif %}
+{% endblock %}

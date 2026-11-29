@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Admin dashboard</h1>
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="card card-body"><div class="text-muted">Users</div><div class="fs-3" id="stat-users">{{ stats.users }}</div></div></div>
+  <div class="col-md-3"><div class="card card-body"><div class="text-muted">Approved events</div><div class="fs-3" id="stat-approved">{{ stats.events.approved }}</div></div></div>
+  <div class="col-md-3"><div class="card card-body"><div class="text-muted">Pending events</div><div class="fs-3" id="stat-pending">{{ stats.events.pending }}</div></div></div>
+  <div class="col-md-3"><div class="card card-body"><div class="text-muted">Active registrations</div><div class="fs-3" id="stat-registrations">{{ stats.registrations }}</div></div></div>
+</div>
+<h2 class="h5">Events waiting for approval</h2>
+{% if pending %}
+<table class="table bg-white">
+  <thead><tr><th>Title</th><th>Organizer</th><th>Date</th><th></th></tr></thead>
+  <tbody>
+  {% for e in pending %}
+  <tr><td><a href="{{ url_for('events.detail', event_id=e.id) }}">{{ e.title }}</a></td><td>{{ e.organizer_name }}</td>
+      <td>{{ e.event_date.replace('T', ' ') }}</td>
+      <td><form method="post" action="{{ url_for('admin.approve', event_id=e.id) }}" class="m-0">
+        <button class="btn btn-sm btn-success" type="submit">Approve</button></form></td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}<p class="text-muted">No pending events.</p>{% endif %}
+{% endblock %}

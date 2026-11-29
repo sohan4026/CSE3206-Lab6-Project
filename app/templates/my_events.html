@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}My events{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">My events</h1>
+{% if events %}
+<table class="table table-striped bg-white">
+  <thead><tr><th>Title</th><th>Date</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for e in events %}
+  <tr><td>{{ e.title }}</td><td>{{ e.event_date.replace('T', ' ') }}</td><td>{{ e.status }}</td>
+      <td><a href="{{ url_for('events.detail', event_id=e.id) }}">Open</a> &middot;
+          <a href="{{ url_for('participants.list_participants', event_id=e.id) }}">Participants</a></td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}<p class="text-muted">You have not created any events yet.</p>{% endif %}
+{% endblock %}

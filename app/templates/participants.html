@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Participants{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Participants: {{ event.title }}</h1>
+  <a class="btn btn-outline-secondary" id="export-csv" href="{{ url_for('participants.export_csv', event_id=event.id) }}">Export CSV</a>
+</div>
+{% if participants %}
+<table class="table table-striped bg-white" id="participants-table">
+  <thead><tr><th>Name</th><th>Email</th><th>Status</th><th>Checked in</th><th></th></tr></thead>
+  <tbody>
+  {% for p in participants %}
+  <tr><td>{{ p.name }}</td><td>{{ p.email }}</td><td>{{ p.status }}</td>
+      <td>{{ 'yes' if p.checked_in else 'no' }}</td>
+      <td>{% if p.status == 'confirmed' and not p.checked_in %}
+        <form method="post" action="{{ url_for('participants.check_in', reg_id=p.id) }}" class="m-0">
+          <button class="btn btn-sm btn-success" type="submit">Check in</button></form>{% endif %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}<p class="text-muted">Nobody has registered yet.</p>{% endif %}
+<a href="{{ url_for('events.detail', event_id=event.id) }}">&larr; Back to event</a>
+{% endblock %}
