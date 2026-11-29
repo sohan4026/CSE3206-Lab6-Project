@@ -38,6 +38,14 @@ class EventServiceTests(unittest.TestCase):
             with self.assertRaises(ValidationError):
                 self.service.create_event(self.organizer, {**VALID, **change})
 
+    def test_title_longer_than_100_chars_is_rejected(self):
+        with self.assertRaises(ValidationError):
+            self.service.create_event(self.organizer, {**VALID, "title": "x" * 101})
+
+    def test_title_of_exactly_100_chars_is_accepted(self):
+        self.service.create_event(self.organizer, {**VALID, "title": "x" * 100})
+        self.events.create.assert_called_once()
+
     def test_update_notifies_registered_users(self):
         event = {"id": 7, "title": "Tech Fest", "organizer_id": 2, "status": "approved"}
         self.events.get.return_value = event
